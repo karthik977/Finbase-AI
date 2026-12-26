@@ -138,7 +138,7 @@ The included `Dockerfile` builds the frontend and serves it and the API together
 
 ## Assignment submission checklist
 
-- [ ] Create a GitHub repository and push this source tree (including the six assignment PDFs).
+- [x] Create the [FinBase AI GitHub repository](https://github.com/karthik977/Finbase-AI) and push this source tree, including the six assignment PDFs.
 - [x] Build the index, run the backend tests and evaluation, and verify the card-fee answer and citations against the source PDF.
 - [ ] Deploy and verify the public application URL.
 - [x] Record a short UI demo and prepare the narration script below. The clip is a silent walkthrough, not the narrated assignment explanation.
