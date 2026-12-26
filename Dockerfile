@@ -16,6 +16,7 @@ COPY backend/requirements.txt .
 RUN pip install -r requirements.txt
 COPY backend/app ./app
 COPY backend/data ./data
+COPY backend/vector_store ./vector_store
 COPY --from=frontend-build /frontend/dist /app/frontend/dist
 COPY docker-entrypoint.sh /app/docker-entrypoint.sh
 RUN chmod +x /app/docker-entrypoint.sh
