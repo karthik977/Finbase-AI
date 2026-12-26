@@ -134,13 +134,13 @@ Latest local run: **7 questions** (6 answerable, 1 unsupported), with **1.000** 
 
 ## Deployment
 
-The included `Dockerfile` builds the frontend and serves it and the API together. The Render blueprint in `render.yaml` mounts a persistent disk for the SQLite index and model cache; set `GEMINI_API_KEY` in the deployment dashboard if you want Gemini-generated prose. Build and deploy from a connected GitHub repository, then verify `/api/health`, `/docs`, the chat UI and an unsupported question. Public URL and GitHub repository creation require the owner's account and are not performed by local project files.
+The included `Dockerfile` builds the frontend and serves it and the API together. The Render blueprint uses a free web service without a persistent disk to avoid deployment charges. The service may sleep, and its SQLite index and model cache are ephemeral; after a restart it rebuilds the index from the PDFs, so the first request may be slow. For durable production use, choose a paid plan and attach persistent storage. `GEMINI_API_KEY` is optional; set it in the deployment dashboard only if you want Gemini-generated prose. After deployment, verify `/api/health`, `/docs`, the chat UI and an unsupported question.
 
 ## Assignment submission checklist
 
 - [x] Create the [FinBase AI GitHub repository](https://github.com/karthik977/Finbase-AI) and push this source tree, including the six assignment PDFs.
 - [x] Build the index, run the backend tests and evaluation, and verify the card-fee answer and citations against the source PDF.
-- [ ] Deploy and verify the public application URL.
+- [ ] Deploy and verify the public application URL. The Render blueprint uses an ephemeral free instance.
 - [x] Record a short UI demo and prepare the narration script below. The clip is a silent walkthrough, not the narrated assignment explanation.
 - [ ] Record and share a narrated video under five minutes explaining the architecture, choices, evaluation, limitations and live demonstration.
 - [ ] Submit the repository, public app and video links through the NxtWave submission form.
