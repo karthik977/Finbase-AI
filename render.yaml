@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: finbase-support-assistant
+    runtime: docker
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: finbase-data
+      mountPath: /app/backend/vector_store
+      sizeGB: 1
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: VECTOR_DB_PATH
+        value: /app/backend/vector_store/finbase.sqlite3
+      - key: HF_HOME
+        value: /app/backend/vector_store/huggingface
